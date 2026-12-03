@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>培升科技服務有限公司｜Pacy Tech Services</title>
+  <meta
+    name="description"
+    content="培升科技服務協助已有產品或樣機的台灣硬體團隊推進委外試作、客戶現場驗證與跨廠交接，也協助海外企業在台灣協調委外開發與試作。"
+  />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-2: #eef3fa;
+      --text: #172033;
+      --muted: #53607a;
+      --line: #d7e0ec;
+      --accent: #1a2347;
+      --accent-dark: #24305c;
+      --accent-soft: #eef2f8;
+      --gold: #c9a227;
+      --gold-soft: rgba(201, 162, 39, 0.12);
+      --max: 1120px;
+      --shadow: 0 14px 40px rgba(20, 33, 71, 0.08);
+      --shadow-strong: 0 18px 48px rgba(20, 33, 71, 0.14);
+      --radius: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top right, rgba(201, 162, 39, 0.05), transparent 26%),
+        linear-gradient(180deg, #f8fafd 0%, #eef3f9 100%);
+      line-height: 1.75;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .container {
+      width: min(calc(100% - 32px), var(--max));
+      margin: 0 auto;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(26, 35, 71, 0.08);
+    }
+
+    .nav {
+      min-height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-logo {
+      width: 52px;
+      height: 52px;
+      object-fit: contain;
+      flex: 0 0 52px;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand strong {
+      font-size: 1.06rem;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+    }
+
+    .brand span {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      font-size: 0.95rem;
+      color: var(--muted);
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-weight: 700;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 10px 24px rgba(26, 35, 71, 0.14);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+      box-shadow: 0 12px 28px rgba(26, 35, 71, 0.18);
+    }
+
+    .nav-cta,
+    .nav-cta:hover,
+    .nav-cta:visited {
+      color: var(--gold) !important;
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--accent);
+      border-color: rgba(26, 35, 71, 0.12);
+    }
+
+    .btn-secondary:hover {
+      border-color: rgba(201, 162, 39, 0.55);
+      color: var(--accent-dark);
+      box-shadow: 0 10px 24px rgba(26, 35, 71, 0.08);
+    }
+
+    section {
+      padding: 38px 0;
+    }
+
+    .section-band {
+      background: linear-gradient(180deg, rgba(238, 243, 250, 0.92) 0%, rgba(232, 239, 248, 0.88) 100%);
+      border-top: 1px solid rgba(26, 35, 71, 0.05);
+      border-bottom: 1px solid rgba(26, 35, 71, 0.05);
+    }
+
+    .hero {
+      padding: 82px 0 62px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.02fr 0.98fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .hero-copy,
+    .hero-card,
+    .panel,
+    .service-card,
+    .cta-band {
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .hero-copy {
+      position: relative;
+      background:
+        linear-gradient(135deg, rgba(201, 162, 39, 0.08), transparent 30%),
+        linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+      border: 1px solid rgba(26, 35, 71, 0.08);
+      box-shadow: var(--shadow);
+      padding: 38px;
+    }
+
+    .hero-copy::after {
+      content: "";
+      position: absolute;
+      top: 22px;
+      right: 22px;
+      width: 84px;
+      height: 84px;
+      border: 1px solid rgba(201, 162, 39, 0.28);
+      border-radius: 18px;
+      transform: rotate(18deg);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: var(--accent-dark);
+      font-size: 1.01rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .eyebrow::before {
+      content: "◆";
+      color: var(--gold);
+      font-size: 0.7rem;
+      line-height: 1;
+    }
+
+    h1,
+    h2,
+    h3 {
+      margin: 0 0 14px;
+      line-height: 1.24;
+      letter-spacing: -0.02em;
+    }
+
+    h1 {
+      font-size: clamp(1.9rem, 3.8vw, 3.15rem);
+      max-width: 10ch;
+      color: var(--accent);
+      line-height: 1.18;
+    }
+
+    h2 {
+      font-size: clamp(1.7rem, 3vw, 2.45rem);
+      color: var(--accent);
+    }
+
+    h3 {
+      font-size: 1.14rem;
+      color: var(--accent);
+    }
+
+    .lead {
+      font-size: 1rem;
+      color: rgba(255, 255, 255, 0.9);
+      margin: 0 0 18px;
+      max-width: none;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 26px;
+    }
+
+    .hero-card {
+      background: linear-gradient(180deg, #1d2952 0%, #182145 100%);
+      color: #ffffff;
+      border: 1px solid rgba(26, 35, 71, 0.12);
+      box-shadow: var(--shadow-strong);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      position: relative;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      top: -40px;
+      right: -40px;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(201, 162, 39, 0.22), transparent 68%);
+      pointer-events: none;
+    }
+
+    .hero-card .kicker {
+      color: var(--gold);
+      font-weight: 800;
+      margin-bottom: 8px;
+      font-size: 0.98rem;
+      letter-spacing: 0.02em;
+    }
+
+    .hero-card ul,
+    .bullet-list,
+    .contact-list {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .hero-card li,
+    .bullet-list li,
+    .contact-list li {
+      margin-bottom: 10px;
+      color: var(--muted);
+    }
+
+    .hero-card li {
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .quote {
+      padding: 18px 20px;
+      border-left: 4px solid var(--gold);
+      background: rgba(255, 255, 255, 0.07);
+      border-radius: 14px;
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .section-head {
+      max-width: 72ch;
+      margin-bottom: 24px;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .about-grid,
+    .service-grid,
+    .contact-grid {
+      display: grid;
+      gap: 18px;
+    }
+
+    .about-grid {
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: start;
+    }
+
+    .service-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .contact-grid {
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: start;
+    }
+
+    .panel,
+    .service-card {
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid rgba(26, 35, 71, 0.08);
+      box-shadow: var(--shadow);
+      padding: 24px;
+    }
+
+    .emphasis-panel {
+      background: linear-gradient(180deg, #ffffff 0%, #fbfcff 100%);
+      border: 1px solid rgba(26, 35, 71, 0.1);
+      box-shadow: 0 16px 42px rgba(20, 33, 71, 0.11);
+      position: relative;
+    }
+
+    .emphasis-panel::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--gold), rgba(201, 162, 39, 0.2));
+    }
+
+    .panel h3,
+    .service-card h3 {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .panel h3::before {
+      content: "◆";
+      color: var(--gold);
+      font-size: 0.72rem;
+      line-height: 1;
+    }
+
+    .service-card {
+      position: relative;
+      background: linear-gradient(180deg, #ffffff 0%, #fbfcff 100%);
+    }
+
+    .service-card::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--gold), rgba(201, 162, 39, 0.2));
+    }
+
+    .number {
+      display: inline-flex;
+      width: 36px;
+      height: 36px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: var(--gold-soft);
+      color: var(--accent-dark);
+      font-weight: 800;
+      font-size: 0.92rem;
+      margin-bottom: 14px;
+      border: 1px solid rgba(201, 162, 39, 0.22);
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .tag {
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--accent-dark);
+      font-size: 0.92rem;
+      font-weight: 700;
+      border: 1px solid rgba(26, 35, 71, 0.06);
+    }
+
+    .cta-band {
+      background: linear-gradient(135deg, #1a2347 0%, #24305c 100%);
+      color: #ffffff;
+      border: 1px solid rgba(26, 35, 71, 0.12);
+      box-shadow: var(--shadow-strong);
+      padding: 26px 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-band::before {
+      content: "";
+      position: absolute;
+      inset: auto -50px -50px auto;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(201, 162, 39, 0.18), transparent 70%);
+      pointer-events: none;
+    }
+
+    .cta-band h2,
+    .cta-band h3,
+    .cta-band p,
+    .cta-band li {
+      color: #ffffff;
+    }
+
+    .site-footer {
+      padding: 56px 0 72px;
+      color: var(--muted);
+    }
+
+    .footer-wrap {
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(26, 35, 71, 0.08);
+      border-radius: 18px;
+      box-shadow: 0 10px 28px rgba(20, 33, 71, 0.05);
+      padding: 18px 20px;
+    }
+
+    .footer-box {
+      border-top: 1px solid rgba(26, 35, 71, 0.12);
+      padding-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px 22px;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .footer-brand-logo {
+      width: 40px;
+      height: 40px;
+      object-fit: contain;
+      flex: 0 0 40px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--accent-dark);
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .about-grid,
+      .service-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-copy {
+        padding: 30px;
+      }
+
+      .nav {
+        padding: 10px 0;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .nav {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .nav-links {
+        width: 100%;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .nav-links a:not(.nav-cta):not(.btn-primary):not(.language-link) {
+        display: none;
+      }
+
+      .nav-links .btn-primary {
+        width: 100%;
+      }
+
+      .hero {
+        padding-top: 40px;
+        padding-bottom: 36px;
+      }
+
+      .hero-copy,
+      .hero-card,
+      .panel,
+      .service-card,
+      .cta-band {
+        padding: 20px;
+      }
+
+      .eyebrow {
+        font-size: 0.92rem;
+        padding: 6px 12px;
+      }
+
+      h1 {
+        max-width: none;
+        font-size: clamp(1.9rem, 9vw, 2.5rem);
+      }
+
+      h2 {
+        font-size: clamp(1.45rem, 7vw, 2rem);
+      }
+
+      h3 {
+        font-size: 1.02rem;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+      }
+
+      section {
+        padding: 28px 0;
+      }
+
+      .section-head {
+        margin-bottom: 18px;
+      }
+
+      .section-head p,
+      .muted,
+      .lead,
+      .hero-card li,
+      .bullet-list li,
+      .contact-list li {
+        font-size: 0.95rem;
+      }
+
+      .service-grid,
+      .about-grid,
+      .contact-grid,
+      .hero-grid {
+        gap: 14px;
+      }
+
+      .service-card p {
+        margin-bottom: 0;
+      }
+
+      .quote {
+        padding: 16px 18px;
+        font-size: 0.95rem;
+      }
+
+      .tag-list {
+        gap: 8px;
+      }
+
+      .tag {
+        font-size: 0.86rem;
+        padding: 7px 10px;
+      }
+
+      .footer-box {
+        align-items: flex-start;
+      }
+    }
+    .hero-copy h1 {
+      max-width: none;
+      overflow-wrap: anywhere;
+    }
+
+    .hero-title-detail {
+      display: inline-block;
+    }
+
+    .hero-card {
+      justify-content: center;
+      gap: 26px;
+    }
+
+    .hero-copy > .muted {
+      max-width: 40em;
+    }
+
+    .hero-card h2.kicker {
+      font-size: 1.05rem;
+    }
+
+    .hero-card .lead {
+      margin-bottom: 0;
+    }
+
+    .nav-links a.language-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 42px;
+      padding: 0 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .contact-heading {
+      margin-bottom: 18px;
+      max-width: none;
+    }
+
+    .cta-band h2,
+    .cta-band h3 {
+      color: #fff;
+    }
+
+    @media (max-width: 680px) {
+      .nav-links .nav-cta {
+        width: auto;
+      }
+    }
+
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#top">
+        <img class="brand-logo" src="logo-header.png" alt="" />
+        <span class="brand-text">
+          <strong data-en="Pacy Tech Services">培升科技服務有限公司</strong>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="主要導覽" data-en-label="Main navigation">
+        <a href="#services" data-en="How we work">服務方式</a>
+        <a href="#fields" data-en="When we can help">適合找培升的情況</a>
+        <a href="#founder" data-en="Founder">創辦人</a>
+        <a class="language-link" id="language-link" href="?lang=en" lang="en" hreflang="en">English</a>
+        <a href="#contact" class="btn btn-primary nav-cta" data-en="Contact Pacy">聯絡培升</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1 data-en="Pilot builds, validation and handoffs for hardware teams">協助硬體團隊推進<span class="hero-title-detail">試作、驗證與交接</span></h1>
+          <p class="muted" data-en="We help hardware teams with a product or prototype define what the next build needs to validate, what each party needs to prepare before the build and who takes over next.">培升和已有產品或樣機的硬體團隊一起釐清這批要驗什麼、試作前各方要準備什麼，以及下一步由誰接手。</p>
+          <div class="hero-actions">
+            <a href="#services" class="btn btn-primary" data-en="How we work">服務方式</a>
+            <a href="#contact" class="btn btn-secondary" data-en="Contact Pacy">聯絡培升</a>
+          </div>
+        </div>
+        <aside class="hero-card">
+          <div>
+            <h2 class="kicker" data-en="Taiwan-based teams">台灣本地團隊</h2>
+            <p class="lead" data-en="You have a product or prototype and are preparing for an outsourced pilot build or a production transfer between factories, or are in discussions with a large company in Taiwan or overseas about a trial or on-site validation. Before validation, Pacy can help both sides agree on what to test, how to assess the results, what each party needs to prepare and who will take responsibility for reviewing the results.">已有產品或樣機，正準備委外試作、跨廠交接，或和國內外大型企業洽談試用或現場驗證。培升可在驗證前協助雙方確認這一輪要驗什麼、用什麼條件判定、各方要準備什麼，以及結果由誰接手評估。</p>
+          </div>
+          <div>
+            <h2 class="kicker" data-en="Overseas companies">海外企業</h2>
+            <p class="lead" data-en="If you have a product or prototype and are planning outsourced development or a pilot build in Taiwan, we help align requirements, workflows and responsibilities across engineering teams, suppliers and factories. We also help clarify what to validate and what each party needs to prepare before the build.">已有產品或樣機，計畫在台灣委外開發或試作。培升可協助對齊研發團隊、供應商與工廠的要求、流程和分工，並釐清要驗證什麼、試作前各方要準備什麼。</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-en="About Pacy">關於培升</h2>
+          <p data-en="Pacy Tech Services helps hardware teams coordinate engineering, suppliers and factories. We agree on the scope based on the product’s progress and the team’s needs, starting where support is most needed in pilot builds, on-site validation or handoffs.">培升科技服務協助硬體團隊把研發、供應商和工廠的工作接起來。合作範圍依產品進度與團隊需求確認，可從試作、現場驗證或交接中最需要釐清的一段開始。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="section-band">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-en="How we work">培升怎麼介入</h2>
+        </div>
+        <div class="service-grid">
+          <article class="service-card">
+            <h3 data-en="Define what the next build needs to validate">先定義這一批要驗什麼</h3>
+            <p class="muted" data-en="Start with a specific product, prototype or production issue. Agree with the team on what to validate, how to judge the results and what questions this round needs to answer.">從具體產品、樣機或製程問題出發，與團隊確認驗證範圍、判定條件，以及這一輪要解答的問題。</p>
+          </article>
+          <article class="service-card">
+            <h3 data-en="Agree on pre-build preparations and responsibilities">排清楚試作前的準備和分工</h3>
+            <p class="muted" data-en="Work with engineering, suppliers and the factory to review specifications, prototypes or test data, materials and build arrangements. Identify gaps and agree on who owns each task.">與研發、供應商和工廠逐項確認規格、樣機或測試資料、物料和試作安排，找出仍要補齊的條件，並確認各方負責的項目。</p>
+          </article>
+          <article class="service-card">
+            <h3 data-en="Agree on who takes over next">確認下一步由誰接手</h3>
+            <p class="muted" data-en="Agree on the records, open items and validation results to hand over, who will take ownership and what happens next.">與團隊約定交接時要帶走的資料、待辦和驗證結果，確認接手人及下一個工作節點。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="fields">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-en="When we can help">適合找培升的情況</h2>
+        </div>
+        <div class="service-grid">
+          <article class="panel">
+            <h3 data-en="Outsourced pilot builds">委外試作</h3>
+            <p class="muted" data-en="Your product is taking shape, and you are preparing for a first or subsequent pilot build. The team needs to agree on what must be ready before the build and how to divide the work with the factory.">產品已具雛形，正準備第一批或下一批試作，需要把準備條件與工廠分工排好。</p>
+          </article>
+          <article class="panel">
+            <h3 data-en="Customer-site validation">客戶現場驗證</h3>
+            <p class="muted" data-en="A customer site is available, and the customer and engineering teams need to agree on what to validate and how to assess the results.">已找到應用場域，需要和客戶及工程團隊對齊這一輪的驗證內容與判定條件。</p>
+          </article>
+          <article class="panel">
+            <h3 data-en="Factory or supplier handoffs">跨廠或供應商交接</h3>
+            <p class="muted" data-en="A production transfer is planned, and both sides need to agree on the handoff records, their responsibilities and what the receiving team takes over.">生產工作準備移轉，需要確認交接資料、兩邊的分工以及接手後的工作。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="founder" class="section-band">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-en="Pat Hsu, Founder">創辦人徐培章</h2>
+        </div>
+        <div class="about-grid">
+          <div class="panel">
+            <h3 data-en="Hardware R&amp;D, pilot builds and ODM operations">硬體研發、試產與 ODM 營運</h3>
+            <p class="muted" data-en="At BenQ-Siemens, Pat Hsu led hardware R&amp;D integration between Taiwan and Germany, then led program managers across R&amp;D and commercialization, coordinating materials, suppliers and pilot-build responsibilities. At FIH, he led handset R&amp;D before taking charge of an ODM business unit, aligning engineering resources, supply and factory schedules while managing ongoing deliveries, customer quality reviews and proposals for new programs.">徐培章曾在明基西門子帶領台德硬體研發整合，後來帶領研發與商品化兩線的專案經理，協調材料、供應商與試產分工。在 FIH 富智康，他先帶手機研發，再接任 ODM 事業處，協調工程、供應與工廠排程，兼顧既有交付、客戶品質評鑑與新案提案。</p>
+          </div>
+          <div class="panel">
+            <h3 data-en="Project example | Assessing a manufacturing process improvement">案例｜製造流程改善的前期評估</h3>
+            <p class="muted" data-en="In a manufacturing process improvement project, he asked the product team for specific production examples and weighed the resources needed for implementation against potential reductions in process losses. He brought the technical team and local partners together to discuss which factory scenarios could be considered for later validation and what each party would need to prepare. Pacy’s work covered assessment, introductions and coordination before validation. Local partners pursued channel discussions separately.">在一項製造流程改善案中，他請產品團隊提出具體製程案例，比較導入所需投入與可能減少的製程損失，再召集技術團隊與地方夥伴，討論哪些工廠情境可列入後續驗證，以及各方要準備什麼。培升的介入做到驗證前的評估、對接和分工協調。後續通路洽談由地方夥伴另行推進。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="cta-band">
+          <div class="contact-grid">
+            <div>
+              <div class="section-head contact-heading">
+                <h2 data-en="Contact Pacy">聯絡培升</h2>
+                <p data-en="The first conversation is a chance to get to know each other. If both sides want to explore working together, we can then agree on where Pacy can help, what the work would cover and who would take over.">首談以彼此了解為主。雙方有合作意願後，再一起確認培升可以協助哪一段、做到哪裡，以及由誰接手。</p>
+              </div>
+              <p data-en="In your email, tell us what stage the product is at and what you would like to discuss first.">來信可簡述產品目前的階段，以及想先討論的問題。</p>
+            </div>
+            <aside>
+              <h3 data-en="Get in touch">聯絡方式</h3>
+              <strong data-en="Pat Hsu | Founder &amp; General Manager">徐培章｜創辦人兼總經理</strong>
+              <p><a href="mailto:patpchsu@gmail.com">patpchsu@gmail.com</a></p>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-wrap">
+      <div class="footer-box">
+        <div class="footer-brand">
+          <img class="footer-brand-logo" src="logo-footer.png" alt="" />
+          <strong data-en="Pacy Tech Services">培升科技服務有限公司｜Pacy Tech Services</strong>
+        </div>
+        <div class="footer-links">
+          <a href="#about" data-en="About Pacy">關於培升</a>
+          <a href="#services" data-en="How we work">服務方式</a>
+          <a href="#contact" data-en="Contact Pacy">聯絡培升</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const locationUrl = new URL(window.location.href);
+    const isEnglish = locationUrl.searchParams.get("lang") === "en";
+    if (isEnglish) {
+      document.documentElement.lang = "en";
+      document.title = "Pacy Tech Services | Hardware Product Development & Operations";
+      document.querySelector('meta[name="description"]').content =
+        "Pacy Tech Services helps Taiwan-based hardware teams prepare for pilot builds, customer-site validation and production transfers, and helps overseas companies coordinate outsourced development and pilot builds in Taiwan.";
+      for (const element of document.querySelectorAll("[data-en]")) {
+        element.textContent = element.dataset.en;
+      }
+      for (const element of document.querySelectorAll("[data-en-label]")) {
+        element.setAttribute("aria-label", element.dataset.enLabel);
+      }
+    }
+
+    const languageLink = document.getElementById("language-link");
+    const alternateUrl = new URL(locationUrl);
+    if (isEnglish) {
+      alternateUrl.searchParams.delete("lang");
+      languageLink.textContent = "繁體中文";
+      languageLink.lang = "zh-Hant";
+      languageLink.hreflang = "zh-Hant";
+    } else {
+      alternateUrl.searchParams.set("lang", "en");
+    }
+    languageLink.href = alternateUrl.href;
+  </script>
+</body>
+</html>
